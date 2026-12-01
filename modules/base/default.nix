@@ -17,6 +17,12 @@
   zramSwap.enable = true;
   services.fwupd.enable = true;
 
+  # /tmp в RAM: ускоряет сборки и временные файлы, меньше записи на SSD.
+  boot.tmp.useTmpfs = true;
+
+  # Убивает самый жирный процесс до того, как система уйдёт в swap-thrashing.
+  services.earlyoom.enable = true;
+
   environment.systemPackages = with pkgs; [
     git
     gh

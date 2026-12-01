@@ -3,10 +3,27 @@ let
   profile = if config.networking.hostName == "nixos" then "vm" else config.networking.hostName;
 in
 {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    # Дефолт Nix 2.34 всего 1 MiB; маленький буфер ограничивает
+    # скорость скачивания путей на быстром канале.
+    download-buffer-size = 268435456;
+    # nix-community собирает часть пакетов из nixpkgs и оверлеев,
+    # не попадающих в официальный кеш; подставляем его бинарники.
+    substituters = [
+      "https://cache.nixos.org"
+      "https://nix-community.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+    # Дедупликация hard links на лету, а не только при еженедельной оптимизации.
+    auto-optimise-store = true;
+  };
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = [
