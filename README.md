@@ -14,7 +14,7 @@
 
 - `flake.nix` — входы и состав ролей каждого профиля.
 - `modules/base/` — сеть, звук, SSH, пользователь, очистка Nix и обслуживание дисков.
-- `modules/desktop/` — GNOME, шрифты, Ghostty и переопределение иконки Obsidian.
+- `modules/desktop/` — GNOME, шрифты и Ghostty.
 - `modules/home/` — подключение Home Manager к NixOS.
 - `modules/roles/` — необязательные роли: работа, игры, виртуализация, разработка и MAX.
 - `hosts/<host>/` — оборудование, UUID дисков и специфичные параметры хоста.
