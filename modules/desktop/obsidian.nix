@@ -1,11 +1,11 @@
 { pkgs, ... }:
 let
   # obsidian.md недоступен из сети nuc (timeout при скачивании иконки).
-  # Тот же файл с web.archive.org; содержимое идентично,
-  # поэтому hash (фиксированный выход fetchurl) сохраняем прежним.
+  # Берём файл с web.archive.org; Wayback отдаёт ближайший снапшот,
+  # поэтому hash — фактический, от архивной версии файла.
   icon = pkgs.fetchurl {
     url = "https://web.archive.org/web/2024id_/https://obsidian.md/images/obsidian-logo-gradient.svg";
-    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
+    hash = "sha256-goZgrDIsfhPex4e5OXzmyw6jcDUCjJTieD/T7nFm6AA=";
   };
 in
 {
