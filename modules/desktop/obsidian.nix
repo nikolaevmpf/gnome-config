@@ -12,9 +12,12 @@ in
   nixpkgs.overlays = [
     (final: prev: {
       obsidian = prev.obsidian.overrideAttrs (old: {
+        # structuredAttrs: ВСЕ атрибуты derivación становятся входами
+        # сборки, поэтому старый icon (fetchurl с obsidian.md) надо
+        # заменить атрибутом, а не только переписать installPhase.
+        icon = icon;
         # installPhase в nixpkgs уже интерполирован с исходным icon
-        # на этапе определения пакета, поэтому переписываем его
-        # целиком (копия из nixpkgs с заменой иконки).
+        # на этапе определения пакета — переписываем целиком.
         installPhase = ''
           runHook preInstall
           mkdir -p $out/bin
