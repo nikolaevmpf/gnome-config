@@ -7,6 +7,7 @@
 
   home.packages = with pkgs; [
     celluloid
+    cliamp
     lazyssh
     libreoffice
     telegram-desktop
