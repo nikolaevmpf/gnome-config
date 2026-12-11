@@ -1,7 +1,6 @@
-_: {
-  # Zed с интеграцией Kimi Code CLI через ACP (Agent Client Protocol).
-  # Zed запускает `kimi acp` как подпроцесс; аутентификация переиспользуется
-  # из CLI (нужен один раз выполнить `kimi` → /login).
+{ pkgs, ... }:
+{
+  # Codex через ACP; адаптер устанавливается ролью development.
   programs.zed-editor = {
     enable = true;
 
@@ -12,10 +11,10 @@ _: {
     ];
 
     userSettings = {
-      agent_servers."Kimi Code CLI" = {
+      agent_servers."Codex" = {
         type = "custom";
-        command = "kimi";
-        args = [ "acp" ];
+        command = "${pkgs.codex-acp}/bin/codex-acp";
+        args = [ ];
         env = { };
       };
 

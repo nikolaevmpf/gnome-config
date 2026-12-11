@@ -9,12 +9,12 @@ Home Manager подключён как модуль NixOS и управляет 
 - `home/common/dock.nix` — Dash to Dock.
 - `home/common/ghostty.nix` — `~/.config/ghostty/config`.
 - `home/common/monitoring.nix` — Astra Monitor.
-- `home/common/zed.nix` — Zed и ACP-интеграция с Kimi Code CLI.
+- `home/common/zed.nix` — Zed и ACP-интеграция с Codex.
 - `home/hosts/<host>.nix` — пакеты, избранные приложения и необязательные общие модули.
 
-Hostname `nixos` соответствует Home Manager-профилю `vm`. Zed подключается только на `nuc` и `02i0132`; системная роль `development` одновременно устанавливает `kimi`, необходимый для `kimi acp`.
+Hostname `nixos` соответствует Home Manager-профилю `vm`. Zed подключается только на `nuc` и `02i0132`; системная роль `development` устанавливает `codex` для терминала и `codex-acp` для интеграции с Zed.
 
-Для первого входа в Kimi Code запустите `kimi` и выполните `/login`.
+Для первого входа запустите `codex` из каталога проекта и выберите вход через ChatGPT. В Zed выберите Codex в панели агента и при необходимости выполните вход через ChatGPT.
 
 ## Применение
 

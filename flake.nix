@@ -8,10 +8,6 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Сохраняем собственный nixpkgs: Kimi Code требует новые Node.js
-    # и fetchPnpmDeps из nixos-unstable.
-    kimi-code.url = "github:MoonshotAI/kimi-code";
   };
 
   outputs =

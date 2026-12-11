@@ -2,7 +2,7 @@
 
 Оборудование: ASRock H670M Pro RS, RTX 2080 Ti (Turing), 32 ГБ ОЗУ, UEFI.
 
-Профиль `.#02i0132` включает GNOME, Firefox, Ghostty, Dash to Dock, Astra Monitor, LibreOffice, Telegram, Obsidian, Pinta, Remmina, Transmission, Zed с Kimi Code CLI, Steam и GameMode. MAX устанавливается системной службой `install-max` из Flathub. Amnezia VPN и настройки руля не подключены.
+Профиль `.#02i0132` включает GNOME, Firefox, Ghostty, Dash to Dock, Astra Monitor, LibreOffice, Telegram, Obsidian, Pinta, Remmina, Transmission, Zed с Codex CLI, Steam и GameMode. MAX устанавливается системной службой `install-max` из Flathub. Amnezia VPN и настройки руля не подключены.
 
 ## Диски
 

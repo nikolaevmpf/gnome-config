@@ -2,7 +2,7 @@
 
 Оборудование: NUC8i7HVK, Core i7-8809G, Intel HD 630, Radeon RX Vega M GH, Intel Wireless 8265, UEFI.
 
-Профиль `.#nuc` включает офисные приложения, Telegram, Obsidian, Pinta, Remmina, Transmission, Zed с Kimi Code CLI, Astra Monitor, MAX и QEMU/KVM. Steam, GameMode и Amnezia VPN не подключены. Автоматический вход пользователя `nikolaev` включён.
+Профиль `.#nuc` включает офисные приложения, Telegram, Obsidian, Pinta, Remmina, Transmission, Zed с Codex CLI, Astra Monitor, MAX и QEMU/KVM. Steam, GameMode и Amnezia VPN не подключены. Автоматический вход пользователя `nikolaev` включён.
 
 ## Диски
 
