@@ -47,7 +47,7 @@ in
           --upgrade) upgrade=true ;;
           --help|-h)
             echo "nix-update [--upgrade]: GitHub → сборка → применение."
-            echo "--upgrade дополнительно обновляет входы в flake.lock."
+            echo "--upgrade только на nuc готовит flake.lock и собирает все профили без установки."
             exit 0
             ;;
           *) echo "Использование: nix-update [--upgrade]" >&2; exit 1 ;;
@@ -83,35 +83,45 @@ in
         fi
 
         echo "Получаю изменения из GitHub…"
-        git fetch origin main
-        if git merge-base --is-ancestor origin/main HEAD; then
-          :
-        elif git merge-base --is-ancestor HEAD origin/main; then
-          git merge --ff-only origin/main
-        else
-          echo "Локальная main и origin/main разошлись. Автоматический rebase отменён." >&2
-          echo "Проверь изменения и выполни git rebase origin/main вручную, затем повтори обновление." >&2
+        git fetch origin refs/heads/main:refs/remotes/origin/main
+        if ! git merge-base --is-ancestor HEAD origin/main; then
+          echo "В main есть локальные коммиты. Проверь git status и git log origin/main..HEAD." >&2
           exit 1
         fi
+        git merge --ff-only origin/main
+        git ls-files --error-unmatch flake.lock >/dev/null
 
         if "$upgrade"; then
-          echo "Обновляю версии пакетов в flake.lock…"
-          nix flake update --flake "path:$repo"
+          current_profile="${profile}"
+          if [[ "$current_profile" != nuc ]]; then
+            echo "Подготовка зависимостей доступна на nuc. Для установки запусти nix-update." >&2
+            exit 1
+          fi
+          candidate=$(mktemp -d "$HOME/gnome-deps.XXXXXXXX")
+          git worktree add --detach "$candidate" HEAD
+          echo "Рабочая копия для проверки: $candidate"
+          cd "$candidate"
+          nix flake update
+          if git diff --quiet -- flake.lock; then
+            echo "Новых версий нет."
+            cd "$repo"
+            git worktree remove "$candidate"
+            exit 0
+          fi
+          git add flake.lock
+          nix flake check --no-build --no-update-lock-file
+          for host in vm dell nuc zet 02i0132; do
+            echo "Собираю профиль $host…"
+            nix build --no-link --no-update-lock-file ".#nixosConfigurations.$host.config.system.build.toplevel"
+          done
+          git diff --cached -- flake.lock
+          echo "Сборки успешны. Для публикации после проверки см. README.md. Каталог: $candidate"
+          exit 0
         fi
-
-        # Создать недостающий lock от пользователя, сохранив существующие версии.
-        nix flake lock "path:$repo"
 
         echo "Применяю профиль ${profile}…"
-        /run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild switch --flake "path:$repo#${profile}"
+        /run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild switch --no-update-lock-file --flake ".#${profile}"
         echo "Обновление завершено."
-
-        if ! git diff --quiet -- flake.lock; then
-          echo
-          echo "flake.lock изменён. Проверь diff и опубликуй его, чтобы версии совпадали на всех машинах:"
-          echo "  git diff -- flake.lock"
-          echo "  git add flake.lock && git commit -m 'Обновить flake.lock' && git push origin main"
-        fi
       '';
     })
   ];

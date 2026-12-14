@@ -2,7 +2,7 @@
 
 Оборудование: ZET Gaming WARD H264, GeForce RTX 4060 Ti (AD106), UEFI.
 
-Профиль `.#zet` включает GNOME, Firefox, Ghostty, Astra Monitor, Steam, GameMode и Boxflat для MOZA R3. Автоматический вход пользователя `nikolaev` включён. Zed, MAX и QEMU/KVM не подключены.
+Профиль `.#zet` включает GNOME, Firefox, Ghostty, Astra Monitor, Steam, GameMode и Boxflat для MOZA R3. Автоматический вход пользователя `nikolaev` включён. MAX и QEMU/KVM не подключены.
 
 ## Диски
 

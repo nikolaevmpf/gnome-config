@@ -2,7 +2,7 @@
 
 Оборудование: Intel UHD Comet Lake-U, Intel AX201, KIOXIA NVMe 256 ГБ, UEFI.
 
-Профиль `.#dell` включает GNOME, Firefox, Ghostty, Dash to Dock, Astra Monitor, LibreOffice, Transmission и QEMU/KVM. Steam, GameMode, Zed, MAX, NVIDIA и MOZA не подключены. Включены Intel microcode, Bluetooth, libinput, power-profiles-daemon и Thermald; автоматический вход отключён.
+Профиль `.#dell` включает GNOME, Firefox, Ghostty, Dash to Dock, Astra Monitor, LibreOffice, Transmission и QEMU/KVM. Steam, GameMode, MAX, NVIDIA и MOZA не подключены. Включены Intel microcode, Bluetooth, libinput, power-profiles-daemon и Thermald; автоматический вход отключён.
 
 ## Диски
 
@@ -33,6 +33,6 @@ ls -l /dev/kvm
 virsh -c qemu:///system list --all
 ```
 
-В UEFI должна быть включена Intel VT-x. Проверьте звук, Bluetooth, тачпад, яркость, батарею и сон. Гибернация на дисковый swap не настроена; используется zram. Последующие обновления: `nix-update`, обновление входов: `nix-update --upgrade`.
+В UEFI должна быть включена Intel VT-x. Проверьте звук, Bluetooth, тачпад, яркость, батарею и сон. Гибернация на дисковый swap не настроена; используется zram. Последующие обновления: `nix-update`.
 
 Общая структура Home Manager описана в [HOME-MANAGER.md](../../HOME-MANAGER.md).

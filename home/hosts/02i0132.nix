@@ -2,7 +2,6 @@
 {
   imports = [
     ../common/monitoring.nix
-    ../common/zed.nix
   ];
 
   home.packages = with pkgs; [
