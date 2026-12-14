@@ -11,16 +11,9 @@ in
     # Дефолт Nix 2.34 всего 1 MiB; маленький буфер ограничивает
     # скорость скачивания путей на быстром канале.
     download-buffer-size = 268435456;
-    # nix-community собирает часть пакетов из nixpkgs и оверлеев,
-    # не попадающих в официальный кеш; подставляем его бинарники.
-    substituters = [
-      "https://cache.nixos.org"
-      "https://nix-community.cachix.org"
-    ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-    ];
+    # Используем стандартный cache.nixos.org и ключ NixOS.
+    stalled-download-timeout = 60;
+    download-attempts = 3;
     # Дедупликация hard links на лету, а не только при еженедельной оптимизации.
     auto-optimise-store = true;
   };
@@ -41,19 +34,22 @@ in
           exit 1
         fi
 
-        upgrade=false
+        mode=apply
+        start_dir=$PWD
         case "''${1:-}" in
           "") ;;
-          --upgrade) upgrade=true ;;
+          --upgrade) mode=upgrade ;;
+          --resume) mode=resume ;;
           --help|-h)
-            echo "nix-update [--upgrade]: GitHub → сборка → применение."
+            echo "nix-update [--upgrade | --resume]: GitHub → сборка → применение."
             echo "--upgrade только на nuc готовит flake.lock и собирает все профили без установки."
+            echo "--resume запусти из каталога gnome-deps на nuc для повторной проверки без обновления версий."
             exit 0
             ;;
-          *) echo "Использование: nix-update [--upgrade]" >&2; exit 1 ;;
+          *) echo "Использование: nix-update [--upgrade | --resume]" >&2; exit 1 ;;
         esac
         if [[ "$#" -gt 1 ]]; then
-          echo "Использование: nix-update [--upgrade]" >&2
+          echo "Использование: nix-update [--upgrade | --resume]" >&2
           exit 1
         fi
 
@@ -91,24 +87,37 @@ in
         git merge --ff-only origin/main
         git ls-files --error-unmatch flake.lock >/dev/null
 
-        if "$upgrade"; then
+        if [[ "$mode" != apply ]]; then
           current_profile="${profile}"
           if [[ "$current_profile" != nuc ]]; then
             echo "Подготовка зависимостей доступна на nuc. Для установки запусти nix-update." >&2
             exit 1
           fi
-          candidate=$(mktemp -d "$HOME/gnome-deps.XXXXXXXX")
-          git worktree add --detach "$candidate" HEAD
-          echo "Рабочая копия для проверки: $candidate"
-          cd "$candidate"
-          nix flake update
-          if git diff --quiet -- flake.lock; then
-            echo "Новых версий нет."
-            cd "$repo"
-            git worktree remove "$candidate"
-            exit 0
+          if [[ "$mode" == resume ]]; then
+            candidate=$start_dir
+            if [[ "$candidate" != "$HOME"/gnome-deps.* || ! -f "$candidate/.git" ||
+                  "$(git -C "$candidate" rev-parse --path-format=absolute --git-common-dir)" != "$repo/.git" ||
+                  "$(git -C "$candidate" rev-parse HEAD)" != "$(git rev-parse HEAD)" ||
+                  "$(git -C "$candidate" status --porcelain --untracked-files=all)" != "M  flake.lock" ]] ||
+               git -C "$candidate" symbolic-ref -q HEAD >/dev/null; then
+              echo "Нужна рабочая копия текущей main с единственным подготовленным изменением flake.lock." >&2
+              exit 1
+            fi
+            cd "$candidate"
+          else
+            candidate=$(mktemp -d "$HOME/gnome-deps.XXXXXXXX")
+            git worktree add --detach "$candidate" HEAD
+            echo "Рабочая копия для проверки: $candidate"
+            cd "$candidate"
+            nix flake update
+            if git diff --quiet -- flake.lock; then
+              echo "Новых версий нет."
+              cd "$repo"
+              git worktree remove "$candidate"
+              exit 0
+            fi
+            git add flake.lock
           fi
-          git add flake.lock
           nix flake check --no-build --no-update-lock-file
           for host in vm dell nuc zet 02i0132; do
             echo "Собираю профиль $host…"
