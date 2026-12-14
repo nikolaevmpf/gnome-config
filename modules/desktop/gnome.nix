@@ -37,7 +37,6 @@
       "gnome-characters"
       "gnome-connections"
       "gnome-music"
-      "gnome-photos"
       "gnome-logs"
       "gnome-remote-desktop"
       "yelp"
