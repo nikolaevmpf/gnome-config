@@ -2,6 +2,7 @@
 {
   imports = [
     ../common/monitoring.nix
+    ../common/superwhisper.nix
   ];
 
   home.packages = with pkgs; [
