@@ -1,6 +1,6 @@
-# Happ on 02i0132
+# Happ on 02i0132, nuc and dell
 
-Only hosts/02i0132/default.nix enables this module. Other hosts are unchanged.
+The host modules for 02i0132, nuc and dell enable this module. Other hosts are unchanged.
 Happ 4.2.1 is downloaded from the official Happ-proxy/happ-desktop release.
 The x86_64 Debian archive SHA-256 is
 bc8bc0bd61f8fd96e5c58117ced85cdb0adc3c28a703e7965ecdff108954ae75,
@@ -11,7 +11,7 @@ under GPL-3.0 (copy in packages/happ/LICENSE). Happ binaries are proprietary.
 Local changes: package path, unfree metadata, and refusal to replace an
 unmanaged /opt/happ directory or symlink.
 
-Apply with nix-update on 02i0132. Launch Happ from GNOME or run happ as the
+Apply with nix-update on each of 02i0132, nuc and dell. Launch Happ from GNOME or run happ as the
 normal user. Import a subscription or server profile in the GUI; no credentials
 or automatic VPN connection are stored in this repository. Do not run Happ
 alongside another active VPN while testing routing.
