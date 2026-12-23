@@ -2,7 +2,8 @@
 {
   imports = [
     ../common/monitoring.nix
-    ../common/superwhisper.nix
+    # Temporarily disabled on nuc; keep user models and preferences for re-enabling.
+    # ../common/superwhisper.nix
   ];
 
   home.packages = with pkgs; [
